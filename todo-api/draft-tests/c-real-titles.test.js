@@ -1,7 +1,7 @@
 // Bản nháp C của Hà: test Task 1 (foldText) trên tên việc thật trong data/tasks.json (chỉ đọc).
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const tasks = require('../data/task.json');
+const tasks = require('../data/tasks.json');
 const { foldText } = require('../src/utils/text');
 
 test('foldText: tên việc #1 bỏ dấu, chữ thường (tiêu chí 2, 3)', () => {
