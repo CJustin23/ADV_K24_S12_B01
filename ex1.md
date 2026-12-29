@@ -22,20 +22,20 @@ Cột cuối trả lời câu của buổi 11: sau khi sửa, code `foldText` sa
 
 | Tệp | Trước khi sửa | Dòng lỗi hoặc dấu hiệu | Đã sửa gì | Code sai chỗ nào thì test này đỏ |
 |---|---|---|---|---|
-| a-lowercase | ... | ... | ... | ... |
-| b-letter-d | ... | ... | ... | ... |
-| c-real-titles | ... | ... | ... | ... |
-| d-spaces | ... | ... | ... | ... |
-| e-no-diacritics | ... | ... | ... | ... |
+| a-lowercase | Đỏ đúng lý do | `Cannot find module '../src/utils/text'` | giữ nguyên | `foldText` không chuyển chữ hoa thành thường, không bỏ dấu tiếng Việt, không đổi `Đ` thành `d`, hoặc không trả `''` khi đầu vào rỗng |
+| b-letter-d | Đỏ sai lý do | `SyntaxError: missing ) after argument list` | Thêm dấu `)` đóng còn thiếu ở dòng `assert.equal` của test 1 | `foldText` quên đổi riêng chữ `Đ` (hoa) hoặc `đ` (thường) thành `d` sau khi `normalize('NFD')`, hoặc không bỏ dấu/hạ chữ thường |
+| c-real-titles | Đỏ sai lý do | `Cannot find module '../data/task.json'` | Sửa đường dẫn `require('../data/task.json')` thành `require('../data/tasks.json')` | `foldText` không hạ chữ thường, không bỏ đủ dấu tiếng Việt hoặc không đổi `Đ`/`đ` thành `d` trên tên việc thật |
+| d-spaces | Xanh khi chưa có code | `tests 2, pass 2, fail 0` (xanh khi chưa có `src/utils/text.js`) | Đổi `require('../src/utils/input')` thành `require('../src/utils/text')`, thay `cleanTitle` bằng `foldText`, sửa kết quả mong đợi thành `'dang nhap'` và `''` | `foldText` không bỏ khoảng trắng thừa ở đầu/cuối, không gộp khoảng trắng ở giữa thành một, hoặc trả `null`/chuỗi có khoảng trắng thay vì `''` khi đầu vào chỉ gồm khoảng trắng |
+| e-no-diacritics | Đỏ đúng lý do | `Cannot find module '../src/utils/text'` | Thay `console.log(result)` ở test 1 bằng `assert.equal` so với `'sua loi dang nhap'` (cho cả chuỗi có dấu và không dấu) và thay `assert.ok(...)` ở test 2 bằng `assert.equal(..., 'viet huong dan')` | `foldText` không bỏ hết dấu tiếng Việt (khiến chuỗi có dấu khác chuỗi không dấu), không đổi `đ` thành `d`, hoặc không chuyển chữ hoa có dấu thành chữ thường không dấu |
 
 Tệp nào đã đúng thì cột "Đã sửa gì" ghi `giữ nguyên`.
 
 ## Phần B. Một câu
 
-Tệp `e-no-diacritics` đỏ đúng lý do. Vì sao vẫn phải sửa? ...
+Tệp `e-no-diacritics` đỏ đúng lý do. Vì sao vẫn phải sửa? Vì tệp chỉ đỏ ở dòng `require` do chưa có `src/utils/text.js`, còn bên trong test 1 không có `assert` (chỉ `console.log`) và test 2 chỉ dùng `assert.ok`, nên khi có code rồi thì dù `foldText` làm sai (không bỏ dấu hay không hạ chữ thường, miễn trả chuỗi khác rỗng) cả hai test vẫn sẽ xanh.
 
 ## Tự kiểm trước khi nộp
 
-- [ ] Không tạo `src/utils/text.js` (bài này chỉ sửa test, code là việc của agent ở buổi sau).
-- [ ] Không xóa test nào trong năm tệp; không dùng `skip`, `todo`, `only`.
-- [ ] Đứng trong thư mục `ex1`, chạy `node check-ex1.mjs`: mọi dòng là `Đạt`.
+- [x] Không tạo `src/utils/text.js` (bài này chỉ sửa test, code là việc của agent ở buổi sau).
+- [x] Không xóa test nào trong năm tệp; không dùng `skip`, `todo`, `only`.
+- [x] Đứng trong thư mục `ex1`, chạy `node check-ex1.mjs`: mọi dòng là `Đạt`.
