@@ -4,10 +4,10 @@ const assert = require('node:assert/strict');
 const { foldText } = require('../src/utils/text');
 
 test('foldText: gõ không dấu vẫn ra cùng chữ (tiêu chí 3)', () => {
-  const result = foldText('Sửa lỗi đăng nhập');
-  console.log(result);
+  assert.equal(foldText('Sửa lỗi đăng nhập'), 'sua loi dang nhap');
+  assert.equal(foldText('sua loi dang nhap'), 'sua loi dang nhap');
 });
 
 test('foldText: chữ hoa có dấu thành chữ thường không dấu (tiêu chí 2)', () => {
-  assert.ok(foldText('VIẾT HƯỚNG DẪN'));
+  assert.equal(foldText('VIẾT HƯỚNG DẪN'), 'viet huong dan');
 });
